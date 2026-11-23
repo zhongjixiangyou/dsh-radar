@@ -31,6 +31,27 @@ const SOURCE = {
 
 const ENTRIES = [
   {
+    id: "chatgpt-space-plus",
+    date: "2026-11-20",
+    source: "chatgpt",
+    product: "ChatGPT Space",
+    title: "Space 向 Plus 开放：能拉人一起改，还能自己更新",
+    lede: "Space 全球向 18 岁以上 Plus 开放：跟 ChatGPT 一起做可交互的页面和幻灯片，拉人协作，还能按连着的应用自动刷新内容。",
+    points: [
+      "页面/幻灯片可邀请有 Space 权限的人一起建，评论里 @ChatGPT 直接让它改",
+      "可设为根据连接的应用与工具自动更新（Slack 决策、待办、学习指南）",
+      "Space 取代 Library，成为页面、幻灯片、图片、上传文件的首页；网页/桌面/iOS/Android 都能编辑",
+      "打开共享内容要登录 Plus/Pro/Business/Enterprise；Free 打不开，也没有公开链接"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "页面能生成，协作与自动同步没有",
+      detail: "「生成一个能点的页面」DSH 本地已经能做（视图/图表/表单），但 Space 的核心是账号体系 + 共享权限 + 从连接应用持续拉数据刷新，DSH 没有云端工作区和多账号，这三样都缺。",
+      path: "沿用本地视图交付；协作与自动同步不排期"
+    },
+    src: [{ label: "ChatGPT Release Notes · 2026-11-20", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" }]
+  },
+  {
     id: "codex-0171",
     date: "2026-11-20",
     source: "codex",
@@ -51,6 +72,48 @@ const ENTRIES = [
       path: "先抄「子代理记录可回看模型与推理档位」；配对不做"
     },
     src: [{ label: "ChatGPT & Codex Changelog · 2026-11-20", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
+  {
+    id: "ios-mobile-redesign",
+    date: "2026-11-19",
+    source: "ios",
+    product: "ChatGPT 手机端新界面",
+    title: "手机端换新皮：dot 有独立标签页，常用功能能钉到底栏",
+    lede: "手机端改版先给 18 岁以上 Pro（dot 可用地区），dot 独占一个标签，Codex、Projects、Images 可以钉到底栏。",
+    points: [
+      "dot 独立 tab；Codex / Projects / Images 可钉在标签栏",
+      "先给 Pro 18+，排除 EEA、英国、瑞士、韩国；少量 Plus 也会看到",
+      "Settings 里出现 New ChatGPT design 就能自己开关",
+      "同期 Health 扩到 Android、桌面、dot 与 sites，支持 Health Connect"
+    ],
+    dsh: {
+      status: "no",
+      note: "客户端改版，DSH 没有手机端",
+      detail: "这是分发端的信息架构调整，不是可移植的机制；DSH 的入口是 Web GUI 与飞书卡片，没有手機端标签栏可改。唯一能抄的是「常用入口置顶」，侧栏已经这么做了。",
+      path: "不排期"
+    },
+    src: [{ label: "ChatGPT Release Notes · 2026-11-19", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" }]
+  },
+  {
+    id: "live-dictation",
+    date: "2026-11-18",
+    source: "chatgpt",
+    product: "Live Dictation",
+    title: "边说话边出字，10 分钟录音上限也取消了",
+    lede: "听写变成边说边转：说的时候文字同步出现，点波形可随时收起，单次录音的 10 分钟上限没了，全平台全档位可用。",
+    points: [
+      "语音边说边转文字，不必等整段录完",
+      "点或按波形可随时显示/隐藏实时文字",
+      "取消 10 分钟录音上限；iOS、Android、网页、桌面全平台，所有档位",
+      "同日还上了 Accounting 插件（对账、起草发票条目、月末报表），需先开 computer use"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "转写有，流式接进输入框没有",
+      detail: "本机已装 whisper 与 yt-dlp，离线转写这条路是通的；缺的是「录音流 → 增量转写 → 实时塞进输入框」这条管线，以及波形收起这类交互。是工程活，不是能力缺失。",
+      path: "先做「录一段 → 转写 → 填进输入框」；流式增量后置"
+    },
+    src: [{ label: "ChatGPT Release Notes · 2026-11-18", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" }]
   },
   {
     id: "ios-314",
@@ -107,7 +170,8 @@ const ENTRIES = [
       "Astra 面向跨代码库实现+测试、按自己的模板把报告变成幻灯片这类硬项目",
       "Sol 面向日常编码与写作；同付费档下比 6.1 Sol 能完成更多任务",
       "Pro $200 可在 Ultrafast 模式用 Sol；Pro $500 两档都能 Ultrafast",
-      "模型入口在 Models，速度档位与工作区要求看 Speed"
+      "模型入口在 Models，速度档位与工作区要求看 Speed",
+      "同一天也在 OpenAI API 以 preview 提供，供需要更强推理的应用调用"
     ],
     dsh: {
       status: "adapt",
