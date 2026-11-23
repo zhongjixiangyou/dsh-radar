@@ -4,10 +4,10 @@
 
 const META = {
   title: "ChatGPT & Codex 更新雷达",
-  kicker: "WEEKLY SIGNAL · 第 47 周",
+  kicker: "WEEKLY SIGNAL · 第 48 周",
   lede: "按时间线读 OpenAI 这一期到底改了什么，每条都标注它在 DeepSeek Harness 里的落点：已经有了、底层能模仿，还是暂时做不到。",
-  updated: "2026-11-16",
-  window: "2026-10-01 → 2026-11-16",
+  updated: "2026-11-23",
+  window: "2026-10-01 → 2026-11-23",
   nextUpdate: "每周一 09:00",
   sources: [
     { label: "ChatGPT Release Notes", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" },
@@ -30,6 +30,93 @@ const SOURCE = {
 };
 
 const ENTRIES = [
+  {
+    id: "codex-0171",
+    date: "2026-11-20",
+    source: "codex",
+    product: "Codex CLI 0.171.0",
+    title: "终端工作区转正，模型目录里多了 Sol 和 Astra",
+    lede: "0.171.0 把 opt-in 的终端工作区改成默认开启：文档预览、图片预览、子代理记录并排摆着还能搜；模型目录加了 GPT-6.2 Sol 与 Astra，Sol 成为默认。",
+    points: [
+      "TUI workspace 默认开启，侧栏可搜文档、看图片预览与子代理 transcript",
+      "模型目录新增 GPT-6.2 Sol 与 Astra，Sol 为默认目录选项",
+      "非 Vim 输入框加了可配置的 undo/redo，能一并恢复附件与大段粘贴",
+      "codex exec --remote ADDR 可在已有 app server 上起或接续非交互会话",
+      "/rc 与 /remote 管本机远程控制、显示设备配对码；开 tui_extensions_statusline 后可用 /statusline 自定义 MCP 状态行"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "布局和会话恢复能学，设备配对学不了",
+      detail: "并排预览与子代理记录对应 DSH 的 Web GUI 右栏和 subagent 面板，是已有能力换个摆法；undo/redo 连附件一起恢复需要输入区状态机，能做；--remote 与 /rc 那套设备配对靠 OpenAI 账号侧中继，DSH 没有云账号，只能退化成同机多会话。",
+      path: "先抄「子代理记录可回看模型与推理档位」；配对不做"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-11-20", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
+  {
+    id: "ios-314",
+    date: "2026-11-18",
+    source: "ios",
+    product: "ChatGPT for iOS 1.2026.314",
+    title: "侧聊能存到配对的电脑上，iPad 用 ⌘N 开新任务",
+    lede: "手机上开的侧聊现在会存进配对电脑，回头能从原任务重新打开；新建任务的项目选择器先让你挑云或某台配对电脑，再挑项目。",
+    points: [
+      "侧聊保存到兼容的配对电脑，重开应用后可从原任务捡回",
+      "项目选择器：先选 Cloud 或某台配对电脑，再选项目",
+      "代码块与 diff 可单独切换自动换行；iPad 上 ⌘N 直接开新 Codex 任务",
+      "子代理指示器只数还在工作或等待的；任务菜单里可回看已结束子代理用的模型与推理档位",
+      "修了一批：从完成通知打开任务后输入框卡死、滚动内联视频崩溃、后续消息卡在队列"
+    ],
+    dsh: {
+      status: "no",
+      note: "「配对电脑」是云侧概念",
+      detail: "保存侧聊、跨设备续接靠的是 Codex Cloud 的设备配对与账号体系，DSH 本地单机运行、没有云侧中继；能搬的只有界面小件：代码块独立换行、⌘N 快捷方式、子代理按「还在跑」计数。",
+      path: "只捡 UI 小件；配对不做"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-11-18", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
+  {
+    id: "codex-0170",
+    date: "2026-11-18",
+    source: "codex",
+    product: "Codex CLI 0.170.0",
+    title: "终端里能打实时语音，同名 MCP 不用改名字",
+    lede: "0.170.0 给 TUI 加了 WebRTC 协商，实时语音通话能直接在终端里跑；不同环境里同名的 MCP server 现在可以并存。",
+    points: [
+      "TUI 内做 WebRTC 协商，支持实时语音通话",
+      "OpenTelemetry HTTP exporter 的鉴权头自动刷新",
+      "实验性支持「不同环境里同名 MCP server」并存",
+      "修 MCP OAuth 在取消、登录、登出时的凭据竞态",
+      "修 Cloud 会话重连、Windows 文件替换、子线程丢失沙箱限制、含空格查询的搜索片段"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "同名 MCP 能用前缀绕开，语音没链路",
+      detail: "DSH 的 MCP 一个连接挂多个 server，工具名靠 mcp__<server>__* 前缀区分，同名冲突用不同 serverName 就避开了，跟官方「跨环境同名」是一个效果两种做法。WebRTC 实时语音要终端侧音频栈与协商，DSH 现在没有；OTel 导出也还没有。",
+      path: "MCP 同名写成 serverName 约定；语音不排期"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-11-18", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
+  {
+    id: "model-gpt62",
+    date: "2026-11-17",
+    source: "model",
+    product: "GPT-6.2 Astra / Sol",
+    title: "GPT-6.2 分了两档：Astra 啃硬活，Sol 干日常",
+    lede: "ChatGPT Work 和 Codex 都能选 GPT-6.2 Astra 与 Sol：Astra 给最难的项目，Sol 给日常编码、写作和多步流程。",
+    points: [
+      "Astra 面向跨代码库实现+测试、按自己的模板把报告变成幻灯片这类硬项目",
+      "Sol 面向日常编码与写作；同付费档下比 6.1 Sol 能完成更多任务",
+      "Pro $200 可在 Ultrafast 模式用 Sol；Pro $500 两档都能 Ultrafast",
+      "模型入口在 Models，速度档位与工作区要求看 Speed"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "模型能注册，档位与计费不归 DSH",
+      detail: "DSH 的 provider 配置能注册任意 OpenAI 兼容模型，切模型这件事本身已经能做；但 6.2 两档能不能调用取决于账号与 API 侧是否放开，Ultrafast 是订阅内的加速档，DSH 没有对应计费层，只能靠换更快模型或本地并发近似。",
+      path: "provider 里加 6.2 目录项；Ultrafast 不做"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-11-17", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
   {
     id: "chatgpt-wallet",
     date: "2026-11-13",
