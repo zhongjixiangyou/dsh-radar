@@ -1,3 +1,17 @@
 _serve.py
 preview/
 .DS_Store
+
+# 密钥与本地环境
+.env
+.env.*
+*.key
+*.pem
+secrets.json
+.dev.vars
+.wrangler/
+node_modules/
+.venv/
+__pycache__/
+*.log
+data/
