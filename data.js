@@ -4,10 +4,10 @@
 
 const META = {
   title: "ChatGPT & Codex 更新雷达",
-  kicker: "WEEKLY SIGNAL · 第 48 周",
+  kicker: "WEEKLY SIGNAL · 第 50 周",
   lede: "按时间线读 OpenAI 这一期到底改了什么，每条都标注它在 DeepSeek Harness 里的落点：已经有了、底层能模仿，还是暂时做不到。",
-  updated: "2026-11-23",
-  window: "2026-10-01 → 2026-11-23",
+  updated: "2026-12-07",
+  window: "2026-10-01 → 2026-12-07",
   nextUpdate: "每周一 09:00",
   sources: [
     { label: "ChatGPT Release Notes", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" },
@@ -30,6 +30,172 @@ const SOURCE = {
 };
 
 const ENTRIES = [
+  {
+    id: "codex-0174",
+    date: "2026-12-04",
+    source: "codex",
+    product: "Codex CLI 0.174.0",
+    title: "终端能直接开云端会话，/diff 挪到聊天旁边",
+    lede: "0.174.0 让终端直连云端：codex --cloud 开新会话、resume --cloud 接旧会话，--env 选环境且按项目记住；/diff 与文件引用改成并排看。",
+    points: [
+      "codex --cloud 起云端会话、codex resume --cloud 接续旧的，--env <ENV_ID> 指定环境并按项目记忆",
+      "Agent Command Center 里本地与云端任务合并浏览；开 features.tui_workspace 后宽终端可把任务列表停靠并拖宽度",
+      "/diff 与聊天并排；打开文件引用时整段被引行高亮；支持的终端可直接预览本地 Markdown 图片",
+      "/config 的 Sessions 里可选 Auto / Concise / Detailed / None 推理摘要，终端里 OpenAI 模型默认 Auto",
+      "登录引导默认支持 Google Cloud Vertex AI 与自定义网关，兼容网关可从 /models 填充模型列表"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "并排看 diff 能做，云端会话没有",
+      detail: "DSH 的 Web GUI 本来就能对话与文件并排，Markdown 图片也能本地渲染；缺的是 --cloud 那一层：OpenAI 的云端沙箱与账号环境，DSH 没有等价的托管执行环境。",
+      path: "并排 diff 与图片预览继续在 GUI 里做；云端会话不排期"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-12-04", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
+  {
+    id: "composer-predictions-ga",
+    date: "2026-12-04",
+    source: "chatgpt",
+    product: "ChatGPT 输入框",
+    title: "回完一句会递下一句，Tab 收下就行",
+    lede: "Composer predictions 转正：回完一条消息，输入框可能出现一句基于当前对话的建议；桌面与网页按 Tab、手机按空格收下，收下后还能改。",
+    points: [
+      "回复后给出基于当前对话的下一句建议，Tab（桌面/网页）或空格（手机）填入输入框",
+      "填入后仍可编辑或自己重写；生成建议不额外计费、不占额度",
+      "面向 18 岁以上 Pro 用户与受支持地区，Codex 桌面端的本地/SSH 线程同样可用"
+    ],
+    dsh: {
+      status: "no",
+      note: "DSH 不做下一句预测",
+      detail: "这是模型侧的产品能力，依赖 OpenAI 的对话模型与额度体系。DSH 的输入框是纯本地组件，没有可插的预测接口，也不值得为此常驻一路模型调用。",
+      path: "不排期"
+    },
+    src: [{ label: "ChatGPT Release Notes · 2026-12-04", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" }]
+  },
+  {
+    id: "plugin-edit",
+    date: "2026-12-03",
+    source: "chatgpt",
+    product: "ChatGPT 插件",
+    title: "插件可以不开对话直接改",
+    lede: "有编辑权限的话，现在能直接打开一个插件改内容，比如改某个 skill 里的一句话，不必先起一段对话。",
+    points: [
+      "有插件编辑权限时，Plugins → 选插件 → 更多菜单 → Edit 直接改",
+      "也可以在对话里描述改动，两条路并存"
+    ],
+    dsh: {
+      status: "has",
+      note: "DSH 的 skill 与插件本来就是改文件",
+      detail: "DSH 的 skill 和插件就是磁盘上的文件，改一句话直接编辑即可，不需要「进入编辑模式」这一层；差别只在 ChatGPT 要点开面板，DSH 是文件即真相。",
+      path: "无需改动"
+    },
+    src: [{ label: "ChatGPT Release Notes · 2026-12-03", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" }]
+  },
+  {
+    id: "retire-gpt56",
+    date: "2026-12-02",
+    source: "model",
+    product: "模型目录",
+    title: "Codex 撤下 GPT-5.6 Sol / Terra，12 月 23 日起自动换",
+    lede: "12 月 2 日 Codex 把 GPT-5.6 Sol 与 Terra 从多数用户的模型选择里移除；旧线程还能开，但 12 月 23 日起在那里发消息会自动切到 GPT-6.2 Sol / GPT-6.1 Terra。",
+    points: [
+      "12-02 从多数用户的 model picker 移除 GPT-5.6 Sol 与 GPT-5.6 Terra",
+      "已有线程可继续使用，12-23 起发消息时自动切换：Sol → GPT-6.2 Sol，Terra → GPT-6.1 Terra"
+    ],
+    dsh: {
+      status: "no",
+      note: "Codex 的模型退市与 DSH 的模型选择无关",
+      detail: "这是 OpenAI 自家模型目录的收口，不影响 DSH 跑 DeepSeek 模型。值得记的是它给的迁移节奏：先撤选择器、给一段缓冲，再强制自动切换，而不是一刀切断。",
+      path: "仅作参考：换默认模型也照这个两步走"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-12-02", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
+  {
+    id: "codex-0173",
+    date: "2026-12-02",
+    source: "codex",
+    product: "Codex CLI 0.173.0",
+    title: "MCP 连接默认共享，hook 失败能直接拦住工具",
+    lede: "0.173.0 把 MCP 连接改成默认共享、兼容只认 initialize 的老服务端；同步的 command / MCP tool hook 可以设 onFailure = block，预检不过就不让工具跑。",
+    points: [
+      "MCP 连接默认共享；支持首个请求必须是 initialize 的老式本地服务端",
+      "同步的 command 与 MCP tool hook 可设 onFailure = block，PreToolUse 预检失败即阻止该工具执行",
+      "自定义状态行支持左 / 中 / 右对齐，或按终端宽度均分",
+      "终端 Markdown 可渲染 Mermaid 箭头上的多行标签、公式里的带标 underbrace、单字符 \\widetilde",
+      "管理员可用 features.daemon_updates = false（managed requirements.toml 或 MDM）同时禁掉定时与手动守护进程更新"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "预检阻断这层 DSH 有，MCP 共享连接没有",
+      detail: "DSH 的工具调用前后已有拦截点（权限与门禁），onFailure = block 这种「预检失败即阻断」的思路能直接搬过来；MCP 连接共享与老服务端 initialize 兼容属于 Codex 客户端自己的连接管理，DSH 这边是每条连接独立配置。",
+      path: "候选：把「预检失败即阻断」写进 DSH 的 hook 约定"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-12-02", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
+  {
+    id: "dots-plus",
+    date: "2026-12-02",
+    source: "chatgpt",
+    product: "ChatGPT Dots",
+    title: "Dots 进 Plus，多了 Activity 看它在忙什么",
+    lede: "Dots 起对受支持地区 18 岁以上 Plus 开放，EEA / 英国 / 瑞士的 Pro 也能用；同时上线 Activity 视图，能看到这个常驻小助手正在做、做完了、后台盯着什么。",
+    points: [
+      "Dots 向受支持地区 18+ Plus 用户开放；EEA、英国、瑞士的 Pro 也能用",
+      "新增 Activity 视图：正在做、已做完、后台盯着的事",
+      "美国符合条件的 Plus / Pro 只要开了 dot，就能用 ChatGPT Wallet",
+      "入口 chatgpt.com/dots（桌面浏览器）或桌面 / 手机 App 里找 dot"
+    ],
+    dsh: {
+      status: "no",
+      note: "跨会话常驻助手 DSH 没有",
+      detail: "Dots 的前提是云端常驻进程 + 账号级状态 + 跨会话记忆。DSH 的 Bot 虽然也是长期会话，但没有「后台替你盯着并主动出手」的执行环境，尤其涉及支付、议价这类外部动作。",
+      path: "不排期；Activity 那种「在做什么」面板可作为本地任务面板参考"
+    },
+    src: [{ label: "ChatGPT Release Notes · 2026-12-02", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" }]
+  },
+  {
+    id: "codex-0172",
+    date: "2026-11-24",
+    source: "codex",
+    product: "Codex CLI 0.172.0",
+    title: "Tab 补全斜杠命令，stdio MCP 改成首次调用才启动",
+    lede: "0.172.0 是效率向的一版：斜杠命令参数按 Tab 补全，搜索结果与 transcript 里的线程链接可直达旧会话，可选 stdio MCP 服务端改成第一次调用工具时才启动。",
+    points: [
+      "Tab 补全受支持斜杠命令的参数（/mcp lo 补成 /mcp login）",
+      "搜索结果与 transcript 里的线程链接可直接打开旧会话与嵌套 agent",
+      "命令中心用 Shift+Up / Shift+Down 在任务组之间跳",
+      "带缓存工具列表的可选 stdio MCP 服务端，改为首次调用工具时才启动",
+      "config.toml 可为单个已连接应用的工具单独指定审批人"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "补全与懒启动能学，线程链接没有",
+      detail: "DSH 的斜杠命令还不按 Tab 补参数，MCP 服务端也是连上就起，这两条都是本地能照着改的工程项。线程链接依赖 Codex 的会话存储与分享机制，DSH 没有等价的跨会话链接。",
+      path: "候选：斜杠命令参数补全、MCP 懒启动"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-11-24", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
+  {
+    id: "codex-app-261120",
+    date: "2026-11-23",
+    source: "codex",
+    product: "Codex app 26.1120",
+    title: "CSV 打开就是表格，Markdown 记住上次的模式",
+    lede: "26.1120 把 CSV 变成可读的表：直接打开预览成表，点 View source 在同一个标签里改；Markdown 再打开时沿用上次的源码或预览。",
+    points: [
+      "打开 CSV 直接以表格预览，View source 在同一标签里切到编辑",
+      "Markdown 记住上次用的是源码还是预览",
+      "Windows 上多文件、长路径的分支审查，改动文件数与行数统计修正",
+      "修复部分内嵌大图 / 大视频的 HTML 文件预览打不开"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "表格预览 DSH 有，模式记忆没做",
+      detail: "DSH 的文档工作台已能原位编辑 CSV，表格化预览也有对应组件；缺的是「同一文件按上次的模式打开」和「预览/源码一键互换」这种小习惯。HTML 内嵌大媒体那条正好是本地预览的常见坑。",
+      path: "候选：文档标签记录上次视图模式"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-11-23", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
   {
     id: "chatgpt-space-plus",
     date: "2026-11-20",
