@@ -4,10 +4,10 @@
 
 const META = {
   title: "ChatGPT & Codex 更新雷达",
-  kicker: "WEEKLY SIGNAL · 第 50 周",
+  kicker: "WEEKLY SIGNAL · 第 51 周",
   lede: "按时间线读 OpenAI 这一期到底改了什么，每条都标注它在 DeepSeek Harness 里的落点：已经有了、底层能模仿，还是暂时做不到。",
-  updated: "2026-12-07",
-  window: "2026-10-01 → 2026-12-07",
+  updated: "2026-12-14",
+  window: "2026-10-01 → 2026-12-14",
   nextUpdate: "每周一 09:00",
   sources: [
     { label: "ChatGPT Release Notes", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" },
@@ -30,6 +30,135 @@ const SOURCE = {
 };
 
 const ENTRIES = [
+  {
+    id: "gpt63-astra",
+    date: "2026-12-11",
+    source: "model",
+    product: "GPT-6.3 Astra",
+    title: "GPT-6.3 Astra 分批上线：草图变网页，还能看视频",
+    lede: "12-11 起 GPT-6.3 Astra 分批推给 Plus/Pro/Business/Enterprise/Edu：编码、视觉设计、分析三块加强，能把草图画成手机电脑都能用的网页，也能对比两份报告指出证据分歧。",
+    points: [
+      "分批开放给 Plus/Pro/Business/Enterprise/Edu；Work 里选 GPT-6.3 Astra，Codex 用 /model 或应用内选择",
+      "能把草图画成响应式网页；能对比两份报告并指出证据哪里不一样",
+      "在 Codex 里会遵循项目既有约定，并为自己改的代码跑测试",
+      "新增视频理解：可对上传视频问「看到什么、听到什么」，支持按时间戳定位",
+      "Plus/Pro 上会替换已保存的 GPT-6.2 Astra；旧会话可能仍显示 6.2，需在模型选择器里手动切"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "模型能注册，视频理解没有",
+      detail: "DSH 的 provider 配置能接任意 OpenAI 兼容模型，换模型本身已能做；但「看视频理解音画」依赖多模态视频输入，DSH 侧目前只喂文本与图片，没有视频轨道。草图画网页是模型能力，换成能接的模型就能试。",
+      path: "候选：把上传视频加进输入（取决于所选模型是否支持）"
+    },
+    src: [{ label: "ChatGPT Release Notes · 2026-12-11", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" }]
+  },
+  {
+    id: "codex-0177",
+    date: "2026-12-11",
+    source: "codex",
+    product: "Codex CLI 0.177.x",
+    title: "6.3 Astra 成了默认模型，插件能在 Cloud 里搜",
+    lede: "0.177.x 把 GPT-6.3 Astra 设为内置目录默认模型，Bedrock 与 Vertex AI 也能用；终端里 /plugins 可搜已装的 ChatGPT 插件，并靠自动补全 @ 出来。",
+    points: [
+      "GPT-6.3 Astra 成为 bundled catalog 默认模型，并在 Amazon Bedrock、Google Vertex AI 上可用",
+      "/plugins 可在 Cloud 里搜索已安装的 ChatGPT 插件，输入时自动补全",
+      "会话、侧聊与 Command Center 任务之间切换时保留实时输出与编辑器状态",
+      "Vim 模式支持 3w / 2dd 这类数字前缀计数，新增 P、X、S 绑定",
+      "Dot 会话里可看自动化审查卡与任务状态；可用托管网关已有凭据导出 OpenTelemetry 信号"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "默认模型能换，插件生态没有",
+      detail: "DSH 换默认模型是一行配置的事；但 /plugins 搜的是 ChatGPT 账号下的插件目录，DSH 的 skill 与插件是本地文件，没有可搜的云端目录。切换会话保留编辑器状态这条，本地 GUI 可以照着补。",
+      path: "候选：会话切换保留编辑态"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-12-11", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
+  {
+    id: "codex-app-261209",
+    date: "2026-12-10",
+    source: "codex",
+    product: "Codex app 26.1209",
+    title: "项目可以一键收起来，Code Review 记住看过的 PR",
+    lede: "26.1209 给了几个顺手的小件：Projects 菜单一键收起所有项目下的会话、Code Review 侧栏打开 Recents 回到看过的 PR、diff 里可以默认展开测试文件。",
+    points: [
+      "Projects 菜单选 Collapse all projects：收起各项目下的会话，只留项目名",
+      "Code Review 的 Sidebar display options 打开 Recents，回看打开过的 PR",
+      "关掉 Collapse test files by default，diff 里直接看到测试文件的改动",
+      "在 ChatGPT 草稿里选中文字再粘一个 URL，可直接把选中文字变成链接",
+      "未发完的评论草稿回到同一 PR 时会恢复；steering 消息发送失败会回到消息队列"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "收起与记忆状态都能做",
+      detail: "这些是本地 GUI 的状态管理：折叠状态、最近访问列表、diff 展开偏好。DSH 的文档工作台已有标签与会话状态的基础，缺的是「记住每个项目/PR 的折叠与最近访问」，属于能补的工程项。",
+      path: "候选：侧栏折叠状态与最近访问持久化"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-12-10", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
+  {
+    id: "ios-336",
+    date: "2026-12-10",
+    source: "ios",
+    product: "ChatGPT for iOS 1.2026.336",
+    title: "iOS 336：云端任务能朗读回复，文件页可直接分享",
+    lede: "这一版把 Read Aloud 铺到云端任务和已登录的配对电脑上，文件查看页可以直发文件，环境选择器里能搜云端电脑与保存过的环境。",
+    points: [
+      "云端任务与「已登录 ChatGPT 的配对电脑」上的完成回复可用 Read Aloud",
+      "文件查看页可直接把文件分享出去",
+      "环境选择器里能搜 Cloud computers 与保存的环境"
+    ],
+    dsh: {
+      status: "no",
+      note: "朗读与配对电脑是云侧能力",
+      detail: "Read Aloud 与「配对电脑」都依赖 Codex Cloud 的账号与设备体系，DSH 本地单机没有中继；能搬的只有「文件页直接分享」这种界面动作。",
+      path: "不排期"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-12-10", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
+  {
+    id: "codex-0175",
+    date: "2026-12-09",
+    source: "codex",
+    product: "Codex CLI 0.175.0",
+    title: "脚本也能跑云端任务，/diff 覆盖整个工作区",
+    lede: "0.175.0 让自动化接进云端：codex exec --cloud 能跑 Cloud 任务并把结果以 JSON 流吐出来；/diff 现在覆盖整个工作区，连未跟踪的新文件也算。",
+    points: [
+      "codex exec --cloud 从脚本跑 Cloud 任务、接续已有 Cloud 线程，结果以 JSON 流输出",
+      "/diff 覆盖整个工作区：已暂存、未暂存、未跟踪的改动都算，在子目录里跑也一样",
+      "config.toml 设 tui.max_conversation_width 限制宽终端上对话与输入框宽度",
+      "可配置 Unicode 快捷键，快捷键指南里能试修饰键组合与动作名",
+      "Agent Plugins 可在 plugin.json 里声明 hooks，走既有审批流程"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "本地 exec 与 diff 都有，云端流式没有",
+      detail: "DSH 有非交互执行与本地 diff 能力，exec --cloud 那半截缺的是云端执行环境与 JSON 事件流协议。plugin.json 声明 hooks 这条很值得抄：DSH 的插件配置目前没有声明式 hook 段，只能靠代码。",
+      path: "候选：插件配置支持声明式 hooks"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-12-09", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
+  {
+    id: "codex-app-261204",
+    date: "2026-12-08",
+    source: "codex",
+    product: "Codex app 26.1204",
+    title: "PR 评论里能直接看到建议替换的那几行",
+    lede: "26.1204 让 PR 评论更具体：能看出 reviewer 建议替换或删除哪几行，还能复制建议的替换内容；SSH 项目里的文件可以下载一份到本机。",
+    points: [
+      "PR 评论里标出 reviewer 建议替换或删除的行，并可直接复制建议的替换文本",
+      "SSH 项目里对文件选 Open → Download a copy，存到本机 Downloads",
+      "自动审查因连续拒绝而结束回合时，显示最后被拦的动作与原因，并给出继续的办法",
+      "管理员可在受管设备上禁用本地 Codex 会话，也可只关掉桌面宠物或其创建"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "建议替换能展示，PR 面板没有",
+      detail: "「建议替换的行 + 可复制」是 diff 渲染层的事，DSH 的审查脚本已经能产出精确到行的建议，缺的是把它渲染成 review 面板；管理员禁用会话这种企业管控，DSH 侧没有对应开关。",
+      path: "候选：审查建议渲染成可复制行块"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-12-08", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
   {
     id: "codex-0174",
     date: "2026-12-04",
