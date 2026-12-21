@@ -4,10 +4,10 @@
 
 const META = {
   title: "ChatGPT & Codex 更新雷达",
-  kicker: "WEEKLY SIGNAL · 第 51 周",
+  kicker: "WEEKLY SIGNAL · 第 52 周",
   lede: "按时间线读 OpenAI 这一期到底改了什么，每条都标注它在 DeepSeek Harness 里的落点：已经有了、底层能模仿，还是暂时做不到。",
-  updated: "2026-12-14",
-  window: "2026-10-01 → 2026-12-14",
+  updated: "2026-12-21",
+  window: "2026-10-01 → 2026-12-21",
   nextUpdate: "每周一 09:00",
   sources: [
     { label: "ChatGPT Release Notes", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" },
@@ -31,6 +31,73 @@ const SOURCE = {
 
 const ENTRIES = [
   {
+    id: "live-12",
+    date: "2026-12-18",
+    source: "chatgpt",
+    product: "ChatGPT Voice",
+    title: "ChatGPT Voice 上 Live 1.2：能开摄像头和共享屏幕",
+    lede: "Live 1.2 铺到 ChatGPT Voice：Free/Go 可纯语音，Plus 与所有 Pro 在 Chat 与 Work 里用语音；Plus/Pro 还能边聊边开摄像头或共享屏幕（限 iOS/Android App），另加 15 个音色。",
+    points: [
+      "Free/Go：纯语音，网页、桌面、iOS、Android 都能用",
+      "Plus 与所有 Pro：语音接入 Work；Plus/Pro 可在 iOS/Android App 里开摄像头或共享屏幕边说边看",
+      "新增 15 个音色，覆盖 Free 与 Go 等合资格方案",
+      "开视频不会加快 Plus/Pro/Business 用户的额度消耗",
+      "同页公告：2027-01-15 起停止支持 Intel Mac（ChatGPT 桌面端、Codex CLI 含 codex exec、Codex IDE 扩展）"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "语音输入输出有，实时双向与屏幕共享没有",
+      detail: "DSH 侧有语音播报与手机语音输入这类单向往返；Live 1.2 是低延迟双向实时音频，还把摄像头/屏幕帧当输入，DSH 目前没有实时音频通道与视频输入轨道。Intel Mac 停服与本机无关（Apple Silicon）。",
+      path: "候选：手机端语音输入已有，可作为单向近似"
+    },
+    src: [{ label: "ChatGPT Release Notes · 2026-12-18", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" }]
+  },
+  {
+    id: "codex-0179",
+    date: "2026-12-17",
+    source: "codex",
+    product: "Codex CLI 0.179.0",
+    title: "TUI 侧栏可整个收起，Cloud 任务能钉住",
+    lede: "0.179.0 管终端手感：Ctrl+X 再 o 收起两侧栏只留对话且草稿不丢；Vim 动作可在 select 模式复制 transcript、回车打开链接；Cloud 任务能钉在 agents 概览。",
+    points: [
+      "Ctrl+X 再 o 同时收起两侧栏、专注对话，草稿保留",
+      "select 模式下用 Vim 风格动作复制 transcript 文本，回车打开链接",
+      "agents 概览里可钉住 Cloud 任务；共享区不可用时钉住存在本机",
+      "macOS/Linux 上从 TUI 侧栏直接打开文件并在系统文件管理器里显示",
+      "分组 transcript 里可展开单条命令；/mcp login 自动补全服务名",
+      "修复：不带沙箱重试命令需再次审批；符号链接访问保持只读限制；HTTP 启动失败后后续轮次恢复 MCP 工具；重连 Cloud 线程不再出现重复/残缺回复"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "侧栏收起与钉住能照做，Cloud 任务没有",
+      detail: "侧栏折叠、transcript 内展开命令、任务置顶都是本地 GUI/终端的状态能力，DSH 的 Web GUI 与 TUI 都能补；Cloud 任务钉住依赖云端任务列表，DSH 没有对应后端。不带沙箱重试要再审批这条，正好对应我们「审批粒度」的既有约定。",
+      path: "候选：侧栏一键收起、任务置顶、命令展开"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-12-17", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
+  {
+    id: "codex-0178",
+    date: "2026-12-15",
+    source: "codex",
+    product: "Codex CLI 0.178.0",
+    title: "/goal 与 /persistent 上线，Tab 能在回合休眠时插话",
+    lede: "0.178.0 给新会话默认 GPT-6.3 Astra（合资格且未配模型时）；新增 /goal 独立发目标、/persistent 切持久模式、Tab 在当前回合休眠时也能 steering；/status 显示月度花费并在 70%/85% 预警。",
+    points: [
+      "新会话默认 GPT-6.3 Astra（合资格消费级/商业账号且未配置模型）；可点 Try in this thread 临时切换而不改默认",
+      "支持会话里先发 /goal 再给任务；/persistent 切换 Persistent 模式；Tab 可在当前回合休眠时继续 steering",
+      "Cloud 会话里输入 $ 选已上传 skill、内置 ChatGPT skill 或已装插件的 skill；Windows 可用实验性 /agents 开 Cloud 会话",
+      "/statusline 可选自定义 MCP footer（本地会话，无需实验开关或重启）",
+      "/status 显示月度花费，达 70%/85% 预警；codex exec --json 补报工具调用、hook 提示与子代理活动，并区分警告与错误"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "默认模型与 steering 能做，花费预警没有",
+      detail: "DSH 能改默认模型；「回合休眠时还能插话」对应我们的 steering/追问队列，是可做的会话机制。「/status 月度花费 + 70%/85% 预警」依赖 OpenAI 的计费接口，DSH 侧只有本地用量统计，没有账单阈值可对。",
+      path: "候选：回合休眠时接收 steering、exec --json 警告分栏"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-12-15", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
+  {
     id: "gpt63-astra",
     date: "2026-12-11",
     source: "model",
@@ -42,7 +109,8 @@ const ENTRIES = [
       "能把草图画成响应式网页；能对比两份报告并指出证据哪里不一样",
       "在 Codex 里会遵循项目既有约定，并为自己改的代码跑测试",
       "新增视频理解：可对上传视频问「看到什么、听到什么」，支持按时间戳定位",
-      "Plus/Pro 上会替换已保存的 GPT-6.2 Astra；旧会话可能仍显示 6.2，需在模型选择器里手动切"
+      "Plus/Pro 上会替换已保存的 GPT-6.2 Astra；旧会话可能仍显示 6.2，需在模型选择器里手动切",
+      "同一天也在 OpenAI API 上线（模型 ID 与端点见模型参考页）；另有两家医疗配置 Astra / Luna / Terra Healthcare 走 Responses API 的专用医疗索引"
     ],
     dsh: {
       status: "adapt",
