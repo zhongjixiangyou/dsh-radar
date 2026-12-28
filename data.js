@@ -4,10 +4,10 @@
 
 const META = {
   title: "ChatGPT & Codex 更新雷达",
-  kicker: "WEEKLY SIGNAL · 第 52 周",
+  kicker: "WEEKLY SIGNAL · 第 53 周",
   lede: "按时间线读 OpenAI 这一期到底改了什么，每条都标注它在 DeepSeek Harness 里的落点：已经有了、底层能模仿，还是暂时做不到。",
-  updated: "2026-12-21",
-  window: "2026-10-01 → 2026-12-21",
+  updated: "2026-12-28",
+  window: "2026-10-01 → 2026-12-28",
   nextUpdate: "每周一 09:00",
   sources: [
     { label: "ChatGPT Release Notes", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" },
@@ -30,6 +30,50 @@ const SOURCE = {
 };
 
 const ENTRIES = [
+  {
+    id: "codex-0180",
+    date: "2026-12-23",
+    source: "codex",
+    product: "Codex CLI 0.180.0",
+    title: "exec 也能调推理强度，长跑 MCP 任务带进度",
+    lede: "0.180.0 把推理档位和开关搬到命令行：codex exec / codex review 加 --effort，本地跑还能带 --verbosity 与 --reasoning-summary；合资格的 workspace-write 会话默认走自动审批复核。",
+    points: [
+      "codex exec 与 codex review 支持 --effort 设推理强度；本地执行另支持 --verbosity、--reasoning-summary",
+      "本地 codex exec 可直接控制 service tier、审批复核者、网页搜索、记忆读取",
+      "合资格的 workspace-write 会话默认自动审批复核，同时尊重显式选的复核者与受管策略",
+      "能跟踪长耗时 MCP 任务到完成，TUI 与 codex exec 里显示实时进度",
+      "回合进行中即可新开会话、按名字/ID 恢复线程、打开设置",
+      "修复：/export 在历史只加载一部分时静默丢消息；重连 Cloud 线程不重发已确认消息；自动压缩先算进即将到来的提示词文本；Windows 外部编辑器 Enter/Backspace；Markdown 表格与内联十六进制色的 RTL 渲染"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "命令行档位与默认自动审批能学，MCP 长任务进度做不了",
+      detail: "DSH 的 CLI 也能接参数，推理强度/详细度这些开关属配置层，容易补；「workspace-write 默认自动审批」与我们的审批策略同构，值得借。终端的 MCP 任务进度要看 MCP 客户端是否暴露进度，DSH 目前没有统一的进度条。",
+      path: "候选：exec --effort、按审批等级默认放行、MCP 进度显示"
+    },
+    src: [{ label: "ChatGPT & Codex Changelog · 2026-12-23", url: "https://learn.chatgpt.com/docs/changelog" }]
+  },
+  {
+    id: "sound-gen",
+    date: "2026-12-23",
+    source: "chatgpt",
+    product: "ChatGPT / Codex 音效生成",
+    title: "在 Codex 和 Work 里用一句话加音效、配乐",
+    lede: "12-23 起 Codex 与 ChatGPT Work 可用文字提示生成并叠加音效、环境声、器乐与语音；付费方案全量滚到网页与桌面端，ChatGPT 里需要更高推理档，暂不走 API。",
+    points: [
+      "文字直接描述要什么声音，可叠加到已有项目：如「整场加细雨，开门时有一声吱呀」",
+      "覆盖音效、环境声、器乐音乐与语音",
+      "全球付费 ChatGPT 方案，网页与桌面端；ChatGPT 里需要更高 reasoning",
+      "暂不在 API 提供"
+    ],
+    dsh: {
+      status: "adapt",
+      note: "DSH 能出配音，音效与配乐生成没有",
+      detail: "DSH 已有 TTS 做旁白，也能按关键词去音效库搜素材，但没有一句话生成音效/配乐的能力；若要「给视频项目加声音」，现成路径是外接音效库而不是生成。提示词改声音是交互层，可做但依赖音频生成模型。",
+      path: "候选：项目里一句话生成/叠加音轨（需接音频生成模型）"
+    },
+    src: [{ label: "ChatGPT Release Notes · 2026-12-23", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" }]
+  },
   {
     id: "live-12",
     date: "2026-12-18",
@@ -297,7 +341,9 @@ const ENTRIES = [
     lede: "12 月 2 日 Codex 把 GPT-5.6 Sol 与 Terra 从多数用户的模型选择里移除；旧线程还能开，但 12 月 23 日起在那里发消息会自动切到 GPT-6.2 Sol / GPT-6.1 Terra。",
     points: [
       "12-02 从多数用户的 model picker 移除 GPT-5.6 Sol 与 GPT-5.6 Terra",
-      "已有线程可继续使用，12-23 起发消息时自动切换：Sol → GPT-6.2 Sol，Terra → GPT-6.1 Terra"
+      "已有线程可继续使用，12-23 起发消息时自动切换：Sol → GPT-6.2 Sol，Terra → GPT-6.1 Terra",
+      "12-23 已执行：Chat 里 GPT-5.6 Sol 已退休，Work 里 Sol 与 Terra 已退休，发消息自动切到受支持的替代模型；Luna 在 Work 与 Codex 仍可用",
+      "例外：Daybreak Blue 用户与工作区保留原有 Sol/Terra 访问，UAE 推理驻留工作区暂时保留 Terra；API 不受影响"
     ],
     dsh: {
       status: "no",
